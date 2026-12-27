@@ -1,0 +1,24 @@
+<?php
+
+function getDBConnection(): mysqli
+{
+    static $conn = null;
+
+    if ($conn === null) {
+        $host = '127.0.0.1';
+        $user = 'root';
+        $pass = '';
+        $dbname = 'empatmatkul';
+        $port = 3306;
+
+        $conn = mysqli_connect($host, $user, $pass, $dbname, $port);
+
+        if (!$conn) {
+            die('Koneksi database gagal: ' . mysqli_connect_error());
+        }
+
+        mysqli_set_charset($conn, 'utf8mb4');
+    }
+
+    return $conn;
+}
